@@ -1,14 +1,17 @@
 <?php
 session_start();
 require_once "config/db.php";
+
 function verify_user($email, $password) {
     $conn = get_connection();
     $stmt = $conn->prepare(
-        "SELECT id, name, email, password FROM users WHERE email = ?"
+        "SELECT id, name, email, password, role
+         FROM users WHERE email = ?"
     );
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $result = $stmt->get_result();
+
     if ($result->num_rows == 1) {
         $user = $result->fetch_assoc();
         if (password_verify($password, $user['password'])) {
@@ -28,11 +31,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     try {
         $res = verify_user($email, $password);
         if (isset($res)) {
+            session_regenerate_id(true);
             $_SESSION['id'] = $res['id'];
             $_SESSION['name'] = $res['name'];
-            $_SESSION['email'] = $email;
-            header("Location: student/dashboard.php");
-            exit;
+            $_SESSION['email'] = $res['email'];
+            $_SESSION['role'] = $res['role'];
+
+            if ($res['role'] == 'admin') {
+                header("Location: admin/dashboard.php");
+            } else {
+                header("Location: student/dashboard.php");
+            }
+            exit();
         } else {
             $msg = "Invalid Credentials!";
         }
@@ -48,6 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 include_once "includes/navbar.php";
 ?>
+
 
 <!-- LOGIN FORM -->
 <div class="container d-flex justify-content-center align-items-center py-4" style="min-height: calc(100vh - 100px);">

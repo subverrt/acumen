@@ -35,6 +35,6 @@
         </div>
     </div>
 </footer>
-<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/acumen/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
