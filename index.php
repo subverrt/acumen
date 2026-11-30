@@ -16,7 +16,7 @@ require_once "includes/navbar.php";
                     <span class="hero-title-line">
                         Measure Your <span class="text-primary">Skills</span>
                     </span>
-                    <br class="d-none d-lg-block">
+                    <br>
                     <span class="hero-title-line">
                         Discover Your <span class="text-primary">Potential</span>
                     </span>

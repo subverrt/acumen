@@ -19,8 +19,8 @@ button, input, textarea, select {
 }
 .card .feature-img {
     width: 100%;
-    height: 180px !important;
+    height: 180px;
     padding: 1rem;
-    object-fit: contain !important;
+    object-fit: contain;
     background-color: #f8f9fa;
 }
