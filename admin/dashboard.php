@@ -1,9 +1,9 @@
 <?php
 session_start();
-require_once "../config/db.php";
+require_once __DIR__ . "/../config/db.php";
 
 if(!isset($_SESSION['id'])){
-    header("Location: ../acumen/login.php");
+    header("Location: ../login.php");
     exit();
 }
 if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
@@ -40,7 +40,7 @@ $total_skills = $row['total'];
 $students = $conn->query("SELECT id, name, email FROM users WHERE role = 'student' ORDER BY id DESC LIMIT 5");
 $page_title = "Admin Dashboard";
 
-require_once "../includes/navbar.php";
+require_once __DIR__ . "/../includes/navbar.php";
 ?>
 <!-- ADMIN DASHBOARD -->
 
@@ -162,7 +162,7 @@ require_once "../includes/navbar.php";
             </p>
             <div class="row g-4">
                 <!-- Manage Skills -->
-                <div class="col-md-4">
+                <div class="col-md-6 col-lg-3">
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body p-4">
                             <i class="bi bi-layers fs-2 text-primary"></i>
@@ -181,7 +181,7 @@ require_once "../includes/navbar.php";
 
                 <!-- Manage Assessments -->
 
-                <div class="col-md-4">
+                <div class="col-md-6 col-lg-3">
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body p-4">
                             <i class="bi bi-clipboard-check fs-2 text-primary"></i>
@@ -199,7 +199,7 @@ require_once "../includes/navbar.php";
                 </div>
                 <!-- Manage Questions -->
 
-                <div class="col-md-4">
+                <div class="col-md-6 col-lg-3">
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body p-4">
                             <i class="bi bi-question-square fs-2 text-primary"></i>
@@ -212,6 +212,16 @@ require_once "../includes/navbar.php";
                             <a href="questions.php" class="btn btn-outline-primary">
                                 Manage Questions
                             </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <i class="bi bi-bar-chart fs-2 text-primary"></i>
+                            <h5 class="fw-bold mt-3">Student Results</h5>
+                            <p class="text-secondary">View student assessment scores and performance.</p>
+                            <a href="students.php" class="btn btn-outline-primary">View Results</a>
                         </div>
                     </div>
                 </div>
@@ -237,6 +247,7 @@ require_once "../includes/navbar.php";
                                     <th>ID</th>
                                     <th>Student Name</th>
                                     <th>Email Address</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -250,6 +261,11 @@ require_once "../includes/navbar.php";
                                         </td>
                                         <td>
                                             <?php echo htmlspecialchars($student['email']); ?>
+                                        </td>
+                                        <td>
+                                            <a href="students.php?id=<?php echo (int) $student['id']; ?>#student-results" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-eye me-1"></i>View Results
+                                            </a>
                                         </td>
                                     </tr>
                                 <?php } ?>
@@ -277,5 +293,5 @@ require_once "../includes/navbar.php";
 
 <?php
 $conn->close();
-require_once "../includes/footer.php";
+require_once __DIR__ . "/../includes/footer.php";
 ?>
